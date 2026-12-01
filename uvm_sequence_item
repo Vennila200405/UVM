@@ -1,0 +1,31 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+class fifo_seq_item extends uvm_sequence_item;
+
+  bit [7:0] data;
+  bit write_enable;
+  bit read_enable;
+  
+  function new(string name = "fifo_seq_item");
+    super.new(name);
+  endfunction
+  
+  `uvm_object_utils(fifo_seq_item)
+endclass
+
+module test;
+  fifo_seq_item item;
+
+  initial begin
+    item = new("item");
+    item.data = 8'hA5;
+    item.write_enable = 1;
+    item.read_enable = 0;
+
+    $display("Sequence item created successfully");
+    $display("Data = %h", item.data);
+    $display("Write Enable = %b", item.write_enable);
+    $display("Read Enable = %b", item.read_enable);
+
+  end
+endmodule
