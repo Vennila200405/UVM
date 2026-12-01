@@ -1,0 +1,35 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+
+class my_transaction extends uvm_transaction;
+
+  bit [7:0] data;
+  bit write_enable;
+  bit read_enable;
+  
+  function new(string name = "my_transaction");
+    super.new(name);
+  endfunction
+  
+  function void display_transaction();
+
+    $display("Data = %h", data);
+    $display("Write Enable = %b", write_enable);
+    $display("Read Enable = %b", read_enable);
+
+  endfunction
+endclass
+
+module test;
+  my_transaction trans;
+
+  initial begin
+    trans = new("trans");
+    trans.data = 8'hA5;
+    trans.write_enable = 1;
+    trans.read_enable = 0;
+    $display("Transaction created successfully");
+    
+    trans.display_transaction();
+  end
+endmodule
