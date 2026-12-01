@@ -1,0 +1,31 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+
+class student extends uvm_object;
+
+  int age;
+  string name;
+
+  `uvm_object_utils(student)
+
+  function new(string name = "student");
+    super.new(name);
+  endfunction
+
+  function void display();
+    $display("Student name = %s", this.name);
+    $display("Student age  = %0d", this.age);
+  endfunction
+
+endclass
+
+module top;
+  student s1;
+
+  initial begin
+    s1 = student::type_id::create("s1");
+    s1.name = "Vennila";
+    s1.age = 22;
+    s1.display();
+end
+endmodule
