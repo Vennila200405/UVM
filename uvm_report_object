@@ -1,0 +1,25 @@
+
+import uvm_pkg::*;
+
+class my_reporter extends uvm_report_object;
+
+  function new(string name = "my_reporter");
+    super.new(name);
+  endfunction
+
+  function void display_messages();
+    uvm_report_info("INFO", "FIFO write completed");
+    uvm_report_warning("WARNING", "FIFO is almost full");
+    uvm_report_error("ERROR", "Unexpected FIFO data");
+endfunction
+
+endclass
+
+module top;
+my_reporter r1;
+
+  initial begin
+    r1 = new("r1");
+    r1.display_messages();
+  end
+endmodule
