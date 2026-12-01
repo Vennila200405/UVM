@@ -1,0 +1,28 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+class my_component extends uvm_component;
+  
+  function new(string name = "my_component",
+               uvm_component parent = null);
+    super.new(name, parent);
+endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    $display("Build phase executed");
+endfunction
+  
+  task run_phase(uvm_phase phase);
+
+    $display("Run phase executed");
+endtask
+endclass
+
+module test;
+  my_component comp;
+  initial begin
+    comp = new("comp", null);
+    $display("Component created successfully");
+    $display("Component name = %s", comp.get_name());
+end
+endmodule
