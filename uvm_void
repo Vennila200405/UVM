@@ -1,0 +1,20 @@
+import uvm_pkg::*;
+class my_base extends uvm_void;
+  int data;
+  function new();
+    data = 10;
+  endfunction
+  
+  function void display();
+    $display("Data = %0d", data);
+  endfunction
+  
+endclass
+
+module top;
+  initial begin
+    my_base obj;
+    obj = new();
+    obj.display();
+  end
+endmodule
