@@ -1,0 +1,81 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+class my_test extends uvm_test;
+  `uvm_component_utils(my_test)
+  
+  function new(string name = "my_test",
+  uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+  
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    $display("BUILD: Create testbench components");
+  endfunction
+  
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    $display("CONNECT: Connect components");
+  endfunction
+  
+  function void end_of_elaboration_phase(uvm_phase phase);
+    super.end_of_elaboration_phase(phase);
+    $display("END OF ELABORATION: Setup completed");
+  endfunction
+  
+  function void start_of_simulation_phase(uvm_phase phase);
+    super.start_of_simulation_phase(phase);
+    $display("START OF SIMULATION");
+  endfunction
+  
+  task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+
+    $display("RUN: Test started");
+    #20;
+    $display("RUN: Test completed");
+    phase.drop_objection(this);
+  endtask
+  
+  task reset_phase(uvm_phase phase);
+    $display("RESET: Applying reset");
+  endtask
+  
+  task configure_phase(uvm_phase phase);
+    $display("CONFIGURE: Configuring DUT");
+  endtask
+  
+  task main_phase(uvm_phase phase);
+    $display("MAIN: Applying stimulus");
+  endtask
+  
+  task shutdown_phase(uvm_phase phase);
+    $display("SHUTDOWN: Ending stimulus");
+  endtask
+  
+  function void extract_phase(uvm_phase phase);
+    super.extract_phase(phase);
+    $display("EXTRACT: Collect results");
+  endfunction
+  
+  function void check_phase(uvm_phase phase);
+    super.check_phase(phase);
+    $display("CHECK: Verify results");
+  endfunction
+  
+  function void report_phase(uvm_phase phase);
+    super.report_phase(phase);
+    $display("REPORT: Print test results");
+  endfunction
+  
+  function void final_phase(uvm_phase phase);
+    super.final_phase(phase);
+    $display("FINAL: Test completed");
+  endfunction
+endclass
+
+module test;
+  initial begin
+    run_test("my_test");
+  end
+endmodule
